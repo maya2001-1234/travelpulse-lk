@@ -2,7 +2,7 @@
  * TravelPulse LK — Transport Route & Schedule Routes (Nisal)
  * Base Path: /api/v1/routes
  */
-
+//
 const express = require('express');
 const { getRoutes, getStops, getRouteById, getRouteSchedules } = require('../controllers/route.controller');
 
