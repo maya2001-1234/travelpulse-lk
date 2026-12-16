@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/develop
 import '../models/travel_alert_model.dart';
 import '../models/alert_subscription_model.dart';
 import '../services/alert_service.dart';
@@ -15,7 +19,12 @@ class AlertProvider extends ChangeNotifier {
   String? _errorMessage;
   String _severityFilter = 'All';
 
+<<<<<<< HEAD
   AlertProvider({AlertService? service}) : _service = service ?? AlertService() {
+=======
+  AlertProvider({AlertService? service})
+    : _service = service ?? AlertService() {
+>>>>>>> origin/develop
     loadAlerts();
   }
 
@@ -34,7 +43,15 @@ class AlertProvider extends ChangeNotifier {
   bool get hasCriticalAlerts => criticalAlerts.isNotEmpty;
 
   /// Load travel alerts with optional severity filter
+<<<<<<< HEAD
   Future<void> loadAlerts({String? severity, String? alertType, int? routeId}) async {
+=======
+  Future<void> loadAlerts({
+    String? severity,
+    String? alertType,
+    int? routeId,
+  }) async {
+>>>>>>> origin/develop
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
@@ -76,7 +93,14 @@ class AlertProvider extends ChangeNotifier {
   }
 
   /// Update notification preferences
+<<<<<<< HEAD
   Future<bool> updatePreferences(AlertSubscriptionModel updated, {String? token}) async {
+=======
+  Future<bool> updatePreferences(
+    AlertSubscriptionModel updated, {
+    String? token,
+  }) async {
+>>>>>>> origin/develop
     _isSaving = true;
     _errorMessage = null;
     notifyListeners();
@@ -111,4 +135,7 @@ class AlertProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/develop

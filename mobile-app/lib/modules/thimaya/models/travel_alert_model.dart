@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/develop
 import '../../../core/theme/app_colors.dart';
 
 /// TravelPulse LK — Travel Alert Model (Thimaya)
@@ -84,6 +88,7 @@ class TravelAlertModel {
       id: json['id'] as int? ?? 0,
       title: json['title'] as String? ?? '',
       message: json['message'] as String? ?? '',
+<<<<<<< HEAD
       alertType: json['alertType'] as String? ?? json['alert_type'] as String? ?? 'transport_disruption',
       severity: json['severity'] as String? ?? 'info',
       relatedIncidentId: json['relatedIncidentId'] as int? ?? json['related_incident_id'] as int?,
@@ -92,10 +97,35 @@ class TravelAlertModel {
       targetLatitude: (json['targetLatitude'] as num?)?.toDouble() ?? (json['target_latitude'] as num?)?.toDouble(),
       targetLongitude: (json['targetLongitude'] as num?)?.toDouble() ?? (json['target_longitude'] as num?)?.toDouble(),
       targetRadiusKm: (json['targetRadiusKm'] as num?)?.toDouble() ?? (json['target_radius_km'] as num?)?.toDouble(),
+=======
+      alertType:
+          json['alertType'] as String? ??
+          json['alert_type'] as String? ??
+          'transport_disruption',
+      severity: json['severity'] as String? ?? 'info',
+      relatedIncidentId:
+          json['relatedIncidentId'] as int? ??
+          json['related_incident_id'] as int?,
+      targetRouteId:
+          json['targetRouteId'] as int? ?? json['target_route_id'] as int?,
+      targetRouteNumber:
+          json['targetRouteNumber'] as String? ??
+          json['target_route_number'] as String?,
+      targetLatitude:
+          (json['targetLatitude'] as num?)?.toDouble() ??
+          (json['target_latitude'] as num?)?.toDouble(),
+      targetLongitude:
+          (json['targetLongitude'] as num?)?.toDouble() ??
+          (json['target_longitude'] as num?)?.toDouble(),
+      targetRadiusKm:
+          (json['targetRadiusKm'] as num?)?.toDouble() ??
+          (json['target_radius_km'] as num?)?.toDouble(),
+>>>>>>> origin/develop
       status: json['status'] as String? ?? 'active',
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'].toString()) ?? DateTime.now()
           : (json['created_at'] != null
+<<<<<<< HEAD
               ? DateTime.tryParse(json['created_at'].toString()) ?? DateTime.now()
               : DateTime.now()),
       expiresAt: json['expiresAt'] != null
@@ -103,6 +133,16 @@ class TravelAlertModel {
           : (json['expires_at'] != null
               ? DateTime.tryParse(json['expires_at'].toString())
               : null),
+=======
+                ? DateTime.tryParse(json['created_at'].toString()) ??
+                      DateTime.now()
+                : DateTime.now()),
+      expiresAt: json['expiresAt'] != null
+          ? DateTime.tryParse(json['expiresAt'].toString())
+          : (json['expires_at'] != null
+                ? DateTime.tryParse(json['expires_at'].toString())
+                : null),
+>>>>>>> origin/develop
     );
   }
 

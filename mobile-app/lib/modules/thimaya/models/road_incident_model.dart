@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/develop
 import '../../../core/theme/app_colors.dart';
 
 /// TravelPulse LK — Road Condition Incident Model (Thimaya)
@@ -92,6 +96,7 @@ class RoadIncidentModel {
   factory RoadIncidentModel.fromJson(Map<String, dynamic> json) {
     return RoadIncidentModel(
       id: json['id'] as int? ?? 0,
+<<<<<<< HEAD
       sourceReportId: json['sourceReportId'] as int? ?? json['source_report_id'] as int?,
       incidentType: json['incidentType'] as String? ?? json['incident_type'] as String? ?? 'congestion',
       latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
@@ -111,6 +116,38 @@ class RoadIncidentModel {
           : (json['end_time'] != null
               ? DateTime.tryParse(json['end_time'].toString())
               : null),
+=======
+      sourceReportId:
+          json['sourceReportId'] as int? ?? json['source_report_id'] as int?,
+      incidentType:
+          json['incidentType'] as String? ??
+          json['incident_type'] as String? ??
+          'congestion',
+      latitude: (json['latitude'] as num?)?.toDouble() ?? 0.0,
+      longitude: (json['longitude'] as num?)?.toDouble() ?? 0.0,
+      addressText:
+          json['addressText'] as String? ??
+          json['address_text'] as String? ??
+          '',
+      severity: json['severity'] as String? ?? 'medium',
+      radiusMeters:
+          json['radiusMeters'] as int? ?? json['radius_meters'] as int? ?? 100,
+      isActive: json['isActive'] as bool? ?? json['is_active'] as bool? ?? true,
+      verifiedByUserId:
+          json['verifiedByUserId'] as int? ??
+          json['verified_by_user_id'] as int?,
+      startTime: json['startTime'] != null
+          ? DateTime.tryParse(json['startTime'].toString()) ?? DateTime.now()
+          : (json['start_time'] != null
+                ? DateTime.tryParse(json['start_time'].toString()) ??
+                      DateTime.now()
+                : DateTime.now()),
+      endTime: json['endTime'] != null
+          ? DateTime.tryParse(json['endTime'].toString())
+          : (json['end_time'] != null
+                ? DateTime.tryParse(json['end_time'].toString())
+                : null),
+>>>>>>> origin/develop
     );
   }
 

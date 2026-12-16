@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/develop
 import '../models/road_incident_model.dart';
 import '../services/alert_service.dart';
 import '../services/location_service.dart';
@@ -19,11 +23,17 @@ class MapProvider extends ChangeNotifier {
   bool _showDisruptionsOverlay = true;
   String? _errorMessage;
 
+<<<<<<< HEAD
   MapProvider({
     AlertService? alertService,
     LocationService? locationService,
   })  : _alertService = alertService ?? AlertService(),
         _locationService = locationService ?? LocationService() {
+=======
+  MapProvider({AlertService? alertService, LocationService? locationService})
+    : _alertService = alertService ?? AlertService(),
+      _locationService = locationService ?? LocationService() {
+>>>>>>> origin/develop
     loadMapData();
   }
 
@@ -41,18 +51,33 @@ class MapProvider extends ChangeNotifier {
 
   LocationService get locationService => _locationService;
   CommuterLocation get currentLocation => _locationService.currentLocation;
+<<<<<<< HEAD
   LocationPermissionState get permissionState => _locationService.permissionState;
+=======
+  LocationPermissionState get permissionState =>
+      _locationService.permissionState;
+>>>>>>> origin/develop
   bool get hasLocationPermission => _locationService.hasLocationPermission;
 
   /// Returns incidents matching current type filter, severity, and search term
   List<RoadIncidentModel> get filteredIncidents {
     return _incidents.where((i) {
       // Type filter
+<<<<<<< HEAD
       if (_typeFilter != 'All' && i.incidentType.toLowerCase() != _typeFilter.toLowerCase()) {
         return false;
       }
       // Severity filter
       if (_severityFilter != 'All' && i.severity.toLowerCase() != _severityFilter.toLowerCase()) {
+=======
+      if (_typeFilter != 'All' &&
+          i.incidentType.toLowerCase() != _typeFilter.toLowerCase()) {
+        return false;
+      }
+      // Severity filter
+      if (_severityFilter != 'All' &&
+          i.severity.toLowerCase() != _severityFilter.toLowerCase()) {
+>>>>>>> origin/develop
         return false;
       }
       // Search query
@@ -158,4 +183,7 @@ class MapProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/develop
