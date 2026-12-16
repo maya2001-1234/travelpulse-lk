@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
 import '../../../core/theme/app_spacing.dart';
@@ -160,10 +159,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(
-                      Icons.location_searching_rounded,
-                      color: AppColors.primary,
-                    ),
+                    const Icon(Icons.location_searching_rounded, color: AppColors.primary),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -179,9 +175,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                           const SizedBox(height: 2),
                           Text(
                             'Select a key transit node to center map hazards and localized road advisories.',
-                            style: AppTypography.caption.copyWith(
-                              color: AppColors.primaryDark,
-                            ),
+                            style: AppTypography.caption.copyWith(color: AppColors.primaryDark),
                           ),
                         ],
                       ),
@@ -203,11 +197,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                         color: AppColors.secondaryContainer,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        Icons.pin_drop_rounded,
-                        color: AppColors.secondary,
-                        size: 24,
-                      ),
+                      child: const Icon(Icons.pin_drop_rounded, color: AppColors.secondary, size: 24),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -218,9 +208,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                           const SizedBox(height: 2),
                           Text(
                             '${_selectedLat.toStringAsFixed(4)}° N, ${_selectedLon.toStringAsFixed(4)}° E',
-                            style: AppTypography.caption.copyWith(
-                              color: AppColors.textSecondary,
-                            ),
+                            style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -231,17 +219,13 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               const SizedBox(height: AppSpacing.lg),
 
               // Hubs List
-              Text(
-                'Major Colombo Transit Hubs',
-                style: AppTypography.titleMedium,
-              ),
+              Text('Major Colombo Transit Hubs', style: AppTypography.titleMedium),
               const SizedBox(height: AppSpacing.xs),
               ListView.separated(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: _sriLankanHubs.length,
-                separatorBuilder: (_, __) =>
-                    const SizedBox(height: AppSpacing.xs),
+                separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.xs),
                 itemBuilder: (context, index) {
                   final hub = _sriLankanHubs[index];
                   final isSelected = _selectedLabel == hub['name'];
@@ -254,25 +238,14 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                         _selectedLabel = hub['name'] as String;
                       });
                     },
-                    color: isSelected
-                        ? AppColors.primaryLight
-                        : AppColors.surface,
-                    borderColor: isSelected
-                        ? AppColors.primary
-                        : AppColors.border,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
+                    color: isSelected ? AppColors.primaryLight : AppColors.surface,
+                    borderColor: isSelected ? AppColors.primary : AppColors.border,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                     child: Row(
                       children: [
                         Icon(
-                          isSelected
-                              ? Icons.radio_button_checked_rounded
-                              : Icons.radio_button_off_rounded,
-                          color: isSelected
-                              ? AppColors.primary
-                              : AppColors.textMuted,
+                          isSelected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+                          color: isSelected ? AppColors.primary : AppColors.textMuted,
                           size: 20,
                         ),
                         const SizedBox(width: 12),
@@ -283,20 +256,14 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                               Text(
                                 hub['name'] as String,
                                 style: AppTypography.bodySmall.copyWith(
-                                  fontWeight: isSelected
-                                      ? FontWeight.w700
-                                      : FontWeight.w500,
-                                  color: isSelected
-                                      ? AppColors.primaryDark
-                                      : AppColors.textPrimary,
+                                  fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
+                                  color: isSelected ? AppColors.primaryDark : AppColors.textPrimary,
                                 ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 '${hub['area']} • ${hub['lat']}, ${hub['lon']}',
-                                style: AppTypography.caption.copyWith(
-                                  fontSize: 10,
-                                ),
+                                style: AppTypography.caption.copyWith(fontSize: 10),
                               ),
                             ],
                           ),
@@ -313,3 +280,4 @@ class _SelectLocationViewState extends State<SelectLocationView> {
     );
   }
 }
+

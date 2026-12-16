@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/constants/route_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -39,13 +38,7 @@ class LiveMapView extends StatefulWidget {
 
 class _LiveMapViewState extends State<LiveMapView> {
   final TextEditingController _searchController = TextEditingController();
-  final List<String> _filterChips = [
-    'All',
-    'Flooding',
-    'Road Closures',
-    'Potholes',
-    'Signal Faults',
-  ];
+  final List<String> _filterChips = ['All', 'Flooding', 'Road Closures', 'Potholes', 'Signal Faults'];
 
   @override
   void initState() {
@@ -78,7 +71,9 @@ class _LiveMapViewState extends State<LiveMapView> {
   void _openLocationPicker() {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => SelectLocationView(mapProvider: widget.mapProvider),
+        builder: (_) => SelectLocationView(
+          mapProvider: widget.mapProvider,
+        ),
       ),
     );
   }
@@ -93,15 +88,15 @@ class _LiveMapViewState extends State<LiveMapView> {
           builder: (context, _) {
             final provider = widget.mapProvider;
             final incidents = provider.filteredIncidents;
-            final isPermissionDenied =
-                provider.permissionState == LocationPermissionState.denied ||
-                provider.permissionState ==
-                    LocationPermissionState.permanentlyDenied;
+            final isPermissionDenied = provider.permissionState == LocationPermissionState.denied ||
+                provider.permissionState == LocationPermissionState.permanentlyDenied;
 
             return Stack(
               children: [
                 // 1. Visual Map Canvas Viewport
-                Positioned.fill(child: _buildMapCanvas(provider, incidents)),
+                Positioned.fill(
+                  child: _buildMapCanvas(provider, incidents),
+                ),
 
                 // 2. Top Header Controls: Search Bar & Safety Banner
                 Positioned(
@@ -124,8 +119,7 @@ class _LiveMapViewState extends State<LiveMapView> {
                         MapSafetyBanner(
                           alert: widget.alertProvider!.criticalAlerts.first,
                           onTap: () {
-                            Navigator.of(context)
-                                .pushNamed(RouteConstants.alerts);
+                            Navigator.of(context).pushNamed(RouteConstants.alerts);
                           },
                           onDismiss: () => provider.dismissSafetyBanner(),
                         ),
@@ -162,18 +156,14 @@ class _LiveMapViewState extends State<LiveMapView> {
                         heroTag: 'map_layers',
                         tooltip: 'Toggle Overlays',
                         backgroundColor: AppColors.surface,
-                        foregroundColor: provider.showCrowdOverlay
-                            ? AppColors.primary
-                            : AppColors.textMuted,
+                        foregroundColor: provider.showCrowdOverlay ? AppColors.primary : AppColors.textMuted,
                         onPressed: () {
                           provider.toggleCrowdOverlay();
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                provider.showCrowdOverlay
-                                    ? 'Crowd density overlay enabled.'
-                                    : 'Crowd density overlay hidden.',
-                              ),
+                              content: Text(provider.showCrowdOverlay
+                                  ? 'Crowd density overlay enabled.'
+                                  : 'Crowd density overlay hidden.'),
                               duration: const Duration(seconds: 1),
                               behavior: SnackBarBehavior.floating,
                             ),
@@ -193,9 +183,7 @@ class _LiveMapViewState extends State<LiveMapView> {
                           provider.resetToGpsLocation();
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                'Centered at ${provider.currentLocation.label}',
-                              ),
+                              content: Text('Centered at ${provider.currentLocation.label}'),
                               duration: const Duration(seconds: 1),
                               behavior: SnackBarBehavior.floating,
                             ),
@@ -249,11 +237,7 @@ class _LiveMapViewState extends State<LiveMapView> {
           ),
           if (_searchController.text.isNotEmpty)
             IconButton(
-              icon: const Icon(
-                Icons.clear_rounded,
-                size: 18,
-                color: AppColors.textMuted,
-              ),
+              icon: const Icon(Icons.clear_rounded, size: 18, color: AppColors.textMuted),
               onPressed: () {
                 _searchController.clear();
                 provider.setSearchQuery('');
@@ -266,10 +250,7 @@ class _LiveMapViewState extends State<LiveMapView> {
             margin: const EdgeInsets.symmetric(horizontal: 4),
           ),
           IconButton(
-            icon: const Icon(
-              Icons.notifications_active_outlined,
-              color: AppColors.primary,
-            ),
+            icon: const Icon(Icons.notifications_active_outlined, color: AppColors.primary),
             tooltip: 'Travel Alerts',
             onPressed: () {
               Navigator.of(context).pushNamed(RouteConstants.alerts);
@@ -286,14 +267,11 @@ class _LiveMapViewState extends State<LiveMapView> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: Row(
         children: _filterChips.map((chip) {
-          final isSelected =
-              (chip == 'All' && provider.typeFilter == 'All') ||
+          final isSelected = (chip == 'All' && provider.typeFilter == 'All') ||
               (chip == 'Flooding' && provider.typeFilter == 'flooding') ||
-              (chip == 'Road Closures' &&
-                  provider.typeFilter == 'road_closure') ||
+              (chip == 'Road Closures' && provider.typeFilter == 'road_closure') ||
               (chip == 'Potholes' && provider.typeFilter == 'pothole') ||
-              (chip == 'Signal Faults' &&
-                  provider.typeFilter == 'traffic_lights_down');
+              (chip == 'Signal Faults' && provider.typeFilter == 'traffic_lights_down');
 
           return Padding(
             padding: const EdgeInsets.only(right: 8),
@@ -310,9 +288,7 @@ class _LiveMapViewState extends State<LiveMapView> {
                 } else if (chip == 'Potholes') {
                   provider.setTypeFilter(selected ? 'pothole' : 'All');
                 } else if (chip == 'Signal Faults') {
-                  provider.setTypeFilter(
-                    selected ? 'traffic_lights_down' : 'All',
-                  );
+                  provider.setTypeFilter(selected ? 'traffic_lights_down' : 'All');
                 }
               },
               backgroundColor: AppColors.surface,
@@ -344,18 +320,12 @@ class _LiveMapViewState extends State<LiveMapView> {
       ),
       child: Row(
         children: [
-          const Icon(
-            Icons.location_off_rounded,
-            size: 18,
-            color: AppColors.warningDark,
-          ),
+          const Icon(Icons.location_off_rounded, size: 18, color: AppColors.warningDark),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               'Location access denied. Using manual location selection.',
-              style: AppTypography.caption.copyWith(
-                color: AppColors.warningDark,
-              ),
+              style: AppTypography.caption.copyWith(color: AppColors.warningDark),
             ),
           ),
           TextButton(
@@ -365,10 +335,7 @@ class _LiveMapViewState extends State<LiveMapView> {
               minimumSize: Size.zero,
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text(
-              'Change Location',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
+            child: const Text('Change Location', style: TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -376,10 +343,7 @@ class _LiveMapViewState extends State<LiveMapView> {
   }
 
   /// Visual Map Canvas Viewport with Colombo schematic roads & active incident pins
-  Widget _buildMapCanvas(
-    MapProvider provider,
-    List<RoadIncidentModel> incidents,
-  ) {
+  Widget _buildMapCanvas(MapProvider provider, List<RoadIncidentModel> incidents) {
     return Container(
       color: const Color(0xFFE8ECEF), // Map background tone
       child: CustomPaint(
@@ -397,18 +361,12 @@ class _LiveMapViewState extends State<LiveMapView> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: AppSpacing.roundedPill,
                       boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.1),
-                          blurRadius: 4,
-                        ),
+                        BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 4),
                       ],
                     ),
                     child: Text(
@@ -425,18 +383,13 @@ class _LiveMapViewState extends State<LiveMapView> {
                     width: 22,
                     height: 22,
                     decoration: BoxDecoration(
-                      color: provider.currentLocation.isManual
-                          ? AppColors.warning
-                          : AppColors.primary,
+                      color: provider.currentLocation.isManual ? AppColors.warning : AppColors.primary,
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.white, width: 3),
                       boxShadow: [
                         BoxShadow(
-                          color:
-                              (provider.currentLocation.isManual
-                                      ? AppColors.warning
-                                      : AppColors.primary)
-                                  .withOpacity(0.4),
+                          color: (provider.currentLocation.isManual ? AppColors.warning : AppColors.primary)
+                              .withOpacity(0.4),
                           blurRadius: 8,
                           spreadRadius: 2,
                         ),
@@ -498,10 +451,7 @@ class _LiveMapViewState extends State<LiveMapView> {
                   borderRadius: AppSpacing.roundedSm,
                   border: Border.all(color: incident.markerColor, width: 0.8),
                   boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
-                      blurRadius: 4,
-                    ),
+                    BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 4),
                   ],
                 ),
                 child: Text(
@@ -542,12 +492,7 @@ class _ColomboMapPainter extends CustomPainter {
     final oceanPath = Path()
       ..moveTo(0, 0)
       ..lineTo(size.width * 0.18, 0)
-      ..quadraticBezierTo(
-        size.width * 0.14,
-        size.height * 0.5,
-        size.width * 0.10,
-        size.height,
-      )
+      ..quadraticBezierTo(size.width * 0.14, size.height * 0.5, size.width * 0.10, size.height)
       ..lineTo(0, size.height)
       ..close();
     canvas.drawPath(oceanPath, oceanPaint);
@@ -564,24 +509,14 @@ class _ColomboMapPainter extends CustomPainter {
 
     final galleRoad = Path()
       ..moveTo(size.width * 0.22, 0)
-      ..quadraticBezierTo(
-        size.width * 0.20,
-        size.height * 0.4,
-        size.width * 0.18,
-        size.height,
-      );
+      ..quadraticBezierTo(size.width * 0.20, size.height * 0.4, size.width * 0.18, size.height);
     canvas.drawPath(galleRoad, highwayBorder);
     canvas.drawPath(galleRoad, highwayPaint);
 
     // 3. High Level Road (Route 138 Corridor - East-West spine)
     final highLevelRoad = Path()
       ..moveTo(size.width * 0.22, size.height * 0.25)
-      ..quadraticBezierTo(
-        size.width * 0.50,
-        size.height * 0.50,
-        size.width,
-        size.height * 0.85,
-      );
+      ..quadraticBezierTo(size.width * 0.50, size.height * 0.50, size.width, size.height * 0.85);
     canvas.drawPath(highLevelRoad, highwayBorder);
     canvas.drawPath(highLevelRoad, highwayPaint);
 
@@ -607,11 +542,7 @@ class _ColomboMapPainter extends CustomPainter {
       ..color = const Color(0xFFE5E7EB)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4.0;
-    canvas.drawCircle(
-      Offset(size.width * 0.55, size.height * 0.45),
-      22,
-      circlePaint,
-    );
+    canvas.drawCircle(Offset(size.width * 0.55, size.height * 0.45), 22, circlePaint);
 
     // 6. Crowd Congestion Heatmap Overlay (if enabled)
     if (showCrowdOverlay) {
@@ -619,16 +550,8 @@ class _ColomboMapPainter extends CustomPainter {
         ..color = AppColors.crowdPacked.withOpacity(0.14)
         ..style = PaintingStyle.fill;
       // High Level Road rush-hour corridor heat
-      canvas.drawCircle(
-        Offset(size.width * 0.55, size.height * 0.45),
-        45,
-        crowdPaint,
-      );
-      canvas.drawCircle(
-        Offset(size.width * 0.35, size.height * 0.60),
-        40,
-        crowdPaint,
-      );
+      canvas.drawCircle(Offset(size.width * 0.55, size.height * 0.45), 45, crowdPaint);
+      canvas.drawCircle(Offset(size.width * 0.35, size.height * 0.60), 40, crowdPaint);
     }
   }
 
@@ -639,3 +562,4 @@ class _ColomboMapPainter extends CustomPainter {
         oldDelegate.userLocation != userLocation;
   }
 }
+

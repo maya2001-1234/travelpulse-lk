@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../core/constants/route_constants.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_typography.dart';
@@ -14,7 +13,10 @@ import '../providers/alert_provider.dart';
 class AlertsView extends StatefulWidget {
   final AlertProvider alertProvider;
 
-  const AlertsView({super.key, required this.alertProvider});
+  const AlertsView({
+    super.key,
+    required this.alertProvider,
+  });
 
   @override
   State<AlertsView> createState() => _AlertsViewState();
@@ -91,17 +93,12 @@ class _AlertsViewState extends State<AlertsView> {
                             child: ChoiceChip(
                               label: Text(_severityTabs[index]),
                               selected: isSelected,
-                              onSelected: (_) =>
-                                  setState(() => _selectedTabIndex = index),
+                              onSelected: (_) => setState(() => _selectedTabIndex = index),
                               selectedColor: AppColors.primaryLight,
                               backgroundColor: AppColors.surface,
                               labelStyle: AppTypography.labelMedium.copyWith(
-                                color: isSelected
-                                    ? AppColors.primary
-                                    : AppColors.textSecondary,
-                                fontWeight: isSelected
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                                color: isSelected ? AppColors.primary : AppColors.textSecondary,
+                                fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                               ),
                             ),
                           );
@@ -122,8 +119,7 @@ class _AlertsViewState extends State<AlertsView> {
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemCount: alerts.length,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(height: AppSpacing.sm),
+                        separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.sm),
                         itemBuilder: (context, index) {
                           final alert = alerts[index];
                           return _buildAlertCard(alert);
@@ -155,11 +151,7 @@ class _AlertsViewState extends State<AlertsView> {
               color: AppColors.primaryLight,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
-              Icons.broadcast_on_personal_rounded,
-              color: AppColors.primary,
-              size: 24,
-            ),
+            child: const Icon(Icons.broadcast_on_personal_rounded, color: AppColors.primary, size: 24),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -168,16 +160,12 @@ class _AlertsViewState extends State<AlertsView> {
               children: [
                 Text(
                   'Emergency Transit Broadcasts',
-                  style: AppTypography.titleSmall.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: AppTypography.titleSmall.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   'Official Colombo metropolitan transit authority alerts and weather warnings.',
-                  style: AppTypography.caption.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  style: AppTypography.caption.copyWith(color: AppColors.textSecondary),
                 ),
               ],
             ),
@@ -230,12 +218,7 @@ class _AlertsViewState extends State<AlertsView> {
           const SizedBox(height: AppSpacing.sm),
 
           // Title
-          Text(
-            alert.title,
-            style: AppTypography.titleMedium.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          Text(alert.title, style: AppTypography.titleMedium.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
 
           // Message
@@ -248,21 +231,14 @@ class _AlertsViewState extends State<AlertsView> {
             children: [
               if (alert.targetRouteNumber != null) ...[
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceVariant,
                     borderRadius: AppSpacing.roundedSm,
                   ),
                   child: Row(
                     children: [
-                      const Icon(
-                        Icons.alt_route_rounded,
-                        size: 12,
-                        color: AppColors.primary,
-                      ),
+                      const Icon(Icons.alt_route_rounded, size: 12, color: AppColors.primary),
                       const SizedBox(width: 4),
                       Text(
                         'Route ${alert.targetRouteNumber}',
@@ -279,10 +255,7 @@ class _AlertsViewState extends State<AlertsView> {
               ],
               Text(
                 'Issued ${_formatDate(alert.createdAt)}',
-                style: AppTypography.caption.copyWith(
-                  color: AppColors.textMuted,
-                  fontSize: 10,
-                ),
+                style: AppTypography.caption.copyWith(color: AppColors.textMuted, fontSize: 10),
               ),
             ],
           ),
@@ -295,3 +268,4 @@ class _AlertsViewState extends State<AlertsView> {
     return '${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
   }
 }
+
