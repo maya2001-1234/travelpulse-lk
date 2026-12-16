@@ -535,4 +535,7 @@ class ReportDetailsView extends StatelessWidget {
   }
 }
 
+<<<<<<< HEAD
+=======
   
+>>>>>>> origin/develop

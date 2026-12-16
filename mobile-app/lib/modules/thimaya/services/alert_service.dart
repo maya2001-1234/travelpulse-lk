@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
+<<<<<<< HEAD
+import 'package:http/http.dart' as http;
+=======
 
 import 'package:http/http.dart' as http;
 
+>>>>>>> origin/develop
 import '../../../core/constants/app_constants.dart';
 import '../../../core/models/api_response.dart';
 import '../../../core/storage/local_storage_service.dart';
@@ -121,8 +125,13 @@ class AlertService {
   static final Map<int, AlertSubscriptionModel> _mockSubscriptions = {};
 
   AlertService({http.Client? client, String? baseUrl})
+<<<<<<< HEAD
+      : _client = client ?? http.Client(),
+        _baseUrl = baseUrl ?? AppConstants.apiBaseUrl;
+=======
     : _client = client ?? http.Client(),
       _baseUrl = baseUrl ?? AppConstants.apiBaseUrl;
+>>>>>>> origin/develop
 
   /// 1. Get active travel alerts with optional filtering
   Future<ApiResponse<List<TravelAlertModel>>> getAlerts({
@@ -132,6 +141,14 @@ class AlertService {
   }) async {
     try {
       final queryParams = <String, String>{
+<<<<<<< HEAD
+        if (severityFilter != null && severityFilter != 'All') 'severity': severityFilter.toLowerCase(),
+        if (alertTypeFilter != null && alertTypeFilter != 'All') 'alertType': alertTypeFilter.toLowerCase(),
+        if (routeId != null) 'routeId': routeId.toString(),
+      };
+      final uri = Uri.parse('$_baseUrl/alerts').replace(queryParameters: queryParams.isEmpty ? null : queryParams);
+      final response = await _client.get(uri).timeout(const Duration(seconds: 4));
+=======
         if (severityFilter != null && severityFilter != 'All')
           'severity': severityFilter.toLowerCase(),
         if (alertTypeFilter != null && alertTypeFilter != 'All')
@@ -143,10 +160,18 @@ class AlertService {
       final response = await _client
           .get(uri)
           .timeout(const Duration(seconds: 4));
+>>>>>>> origin/develop
 
       if (response.statusCode == 200) {
         final decoded = json.decode(response.body);
         final list = (decoded['data'] as List? ?? [])
+<<<<<<< HEAD
+            .map((item) => TravelAlertModel.fromJson(item as Map<String, dynamic>))
+            .toList();
+        return ApiResponse.success(
+          data: list,
+          message: decoded['message']?.toString() ?? 'Alerts retrieved successfully.',
+=======
             .map(
               (item) => TravelAlertModel.fromJson(item as Map<String, dynamic>),
             )
@@ -156,6 +181,7 @@ class AlertService {
           message:
               decoded['message']?.toString() ??
               'Alerts retrieved successfully.',
+>>>>>>> origin/develop
         );
       }
     } catch (_) {
@@ -163,6 +189,13 @@ class AlertService {
     }
 
     var list = List<TravelAlertModel>.from(_mockAlerts);
+<<<<<<< HEAD
+    if (severityFilter != null && severityFilter.isNotEmpty && severityFilter.toLowerCase() != 'all') {
+      list = list.where((a) => a.severity.toLowerCase() == severityFilter.toLowerCase()).toList();
+    }
+    if (alertTypeFilter != null && alertTypeFilter.isNotEmpty && alertTypeFilter.toLowerCase() != 'all') {
+      list = list.where((a) => a.alertType.toLowerCase() == alertTypeFilter.toLowerCase()).toList();
+=======
     if (severityFilter != null &&
         severityFilter.isNotEmpty &&
         severityFilter.toLowerCase() != 'all') {
@@ -180,6 +213,7 @@ class AlertService {
             (a) => a.alertType.toLowerCase() == alertTypeFilter.toLowerCase(),
           )
           .toList();
+>>>>>>> origin/develop
     }
     if (routeId != null) {
       list = list.where((a) => a.targetRouteId == routeId).toList();
@@ -198,6 +232,13 @@ class AlertService {
   }) async {
     try {
       final queryParams = <String, String>{
+<<<<<<< HEAD
+        if (incidentTypeFilter != null && incidentTypeFilter != 'All') 'incidentType': incidentTypeFilter.toLowerCase(),
+        if (severityFilter != null && severityFilter != 'All') 'severity': severityFilter.toLowerCase(),
+      };
+      final uri = Uri.parse('$_baseUrl/incidents').replace(queryParameters: queryParams.isEmpty ? null : queryParams);
+      final response = await _client.get(uri).timeout(const Duration(seconds: 4));
+=======
         if (incidentTypeFilter != null && incidentTypeFilter != 'All')
           'incidentType': incidentTypeFilter.toLowerCase(),
         if (severityFilter != null && severityFilter != 'All')
@@ -208,10 +249,18 @@ class AlertService {
       final response = await _client
           .get(uri)
           .timeout(const Duration(seconds: 4));
+>>>>>>> origin/develop
 
       if (response.statusCode == 200) {
         final decoded = json.decode(response.body);
         final list = (decoded['data'] as List? ?? [])
+<<<<<<< HEAD
+            .map((item) => RoadIncidentModel.fromJson(item as Map<String, dynamic>))
+            .toList();
+        return ApiResponse.success(
+          data: list,
+          message: decoded['message']?.toString() ?? 'Incidents retrieved successfully.',
+=======
             .map(
               (item) =>
                   RoadIncidentModel.fromJson(item as Map<String, dynamic>),
@@ -222,6 +271,7 @@ class AlertService {
           message:
               decoded['message']?.toString() ??
               'Incidents retrieved successfully.',
+>>>>>>> origin/develop
         );
       }
     } catch (_) {
@@ -229,6 +279,13 @@ class AlertService {
     }
 
     var list = List<RoadIncidentModel>.from(_mockIncidents);
+<<<<<<< HEAD
+    if (incidentTypeFilter != null && incidentTypeFilter.isNotEmpty && incidentTypeFilter.toLowerCase() != 'all') {
+      list = list.where((i) => i.incidentType.toLowerCase() == incidentTypeFilter.toLowerCase()).toList();
+    }
+    if (severityFilter != null && severityFilter.isNotEmpty && severityFilter.toLowerCase() != 'all') {
+      list = list.where((i) => i.severity.toLowerCase() == severityFilter.toLowerCase()).toList();
+=======
     if (incidentTypeFilter != null &&
         incidentTypeFilter.isNotEmpty &&
         incidentTypeFilter.toLowerCase() != 'all') {
@@ -248,6 +305,7 @@ class AlertService {
             (i) => i.severity.toLowerCase() == severityFilter.toLowerCase(),
           )
           .toList();
+>>>>>>> origin/develop
     }
 
     return ApiResponse.success(
@@ -257,6 +315,18 @@ class AlertService {
   }
 
   /// 3. Get commuter notification preferences
+<<<<<<< HEAD
+  Future<ApiResponse<AlertSubscriptionModel>> getSubscriptions(int userId, {String? token}) async {
+    final effectiveToken = token ?? LocalStorageService().authToken;
+    try {
+      final uri = Uri.parse('$_baseUrl/alerts/subscriptions');
+      final response = await _client.get(
+        uri,
+        headers: {
+          if (effectiveToken != null && effectiveToken.isNotEmpty) 'Authorization': 'Bearer $effectiveToken',
+        },
+      ).timeout(const Duration(seconds: 4));
+=======
   Future<ApiResponse<AlertSubscriptionModel>> getSubscriptions(
     int userId, {
     String? token,
@@ -273,18 +343,24 @@ class AlertService {
             },
           )
           .timeout(const Duration(seconds: 4));
+>>>>>>> origin/develop
 
       if (response.statusCode == 200) {
         final decoded = json.decode(response.body);
         final list = decoded['data'] as List? ?? [];
         if (list.isNotEmpty) {
           return ApiResponse.success(
+<<<<<<< HEAD
+            data: AlertSubscriptionModel.fromJson(list.first as Map<String, dynamic>),
+            message: decoded['message']?.toString() ?? 'Subscription preferences retrieved successfully.',
+=======
             data: AlertSubscriptionModel.fromJson(
               list.first as Map<String, dynamic>,
             ),
             message:
                 decoded['message']?.toString() ??
                 'Subscription preferences retrieved successfully.',
+>>>>>>> origin/develop
           );
         }
       }
@@ -292,8 +368,12 @@ class AlertService {
       // Fallback
     }
 
+<<<<<<< HEAD
+    final sub = _mockSubscriptions[userId] ?? AlertSubscriptionModel.defaults(userId);
+=======
     final sub =
         _mockSubscriptions[userId] ?? AlertSubscriptionModel.defaults(userId);
+>>>>>>> origin/develop
     return ApiResponse.success(
       data: sub,
       message: 'Subscription preferences retrieved (offline mode)',
@@ -308,6 +388,16 @@ class AlertService {
     final effectiveToken = token ?? LocalStorageService().authToken;
     try {
       final uri = Uri.parse('$_baseUrl/alerts/subscriptions');
+<<<<<<< HEAD
+      final response = await _client.post(
+        uri,
+        headers: {
+          'Content-Type': 'application/json',
+          if (effectiveToken != null && effectiveToken.isNotEmpty) 'Authorization': 'Bearer $effectiveToken',
+        },
+        body: json.encode(subscription.toJson()),
+      ).timeout(const Duration(seconds: 4));
+=======
       final response = await _client
           .post(
             uri,
@@ -319,16 +409,22 @@ class AlertService {
             body: json.encode(subscription.toJson()),
           )
           .timeout(const Duration(seconds: 4));
+>>>>>>> origin/develop
 
       if (response.statusCode == 200) {
         final decoded = json.decode(response.body);
         return ApiResponse.success(
+<<<<<<< HEAD
+          data: AlertSubscriptionModel.fromJson(decoded['data'] as Map<String, dynamic>),
+          message: decoded['message']?.toString() ?? 'Notification preferences saved successfully.',
+=======
           data: AlertSubscriptionModel.fromJson(
             decoded['data'] as Map<String, dynamic>,
           ),
           message:
               decoded['message']?.toString() ??
               'Notification preferences saved successfully.',
+>>>>>>> origin/develop
         );
       }
     } catch (_) {
@@ -343,6 +439,20 @@ class AlertService {
   }
 
   /// 5. Register device token for push notifications
+<<<<<<< HEAD
+  Future<ApiResponse<bool>> registerDeviceToken(int userId, String fcmToken, {String? platform, String? token}) async {
+    final effectiveToken = token ?? LocalStorageService().authToken;
+    try {
+      final uri = Uri.parse('$_baseUrl/alerts/device-token');
+      final response = await _client.post(
+        uri,
+        headers: {
+          'Content-Type': 'application/json',
+          if (effectiveToken != null && effectiveToken.isNotEmpty) 'Authorization': 'Bearer $effectiveToken',
+        },
+        body: json.encode({'token': fcmToken, 'platform': platform ?? 'android'}),
+      ).timeout(const Duration(seconds: 4));
+=======
   Future<ApiResponse<bool>> registerDeviceToken(
     int userId,
     String fcmToken, {
@@ -366,6 +476,7 @@ class AlertService {
             }),
           )
           .timeout(const Duration(seconds: 4));
+>>>>>>> origin/develop
 
       if (response.statusCode == 200) {
         return ApiResponse.success(
